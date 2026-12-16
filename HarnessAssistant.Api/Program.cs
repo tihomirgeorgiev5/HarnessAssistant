@@ -13,6 +13,24 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+var requests = new[]
+{
+    new CustomerRequest(
+        Id: 1,
+        From: "john.doe@example.com",
+        Subject: "Test Request",
+        Body: "This is a test request.",
+        ReceivedAt: DateTime.UtcNow),
+
+        new CustomerRequest(
+        Id:2,
+        From: "jane.smith@example.com",
+        Subject: "Another Test Request",
+        Body: "This is another test request.",
+        ReceivedAt: DateTime.UtcNow
+    )
+};
+
 app.MapGet("/api/health", () =>
 {
     
@@ -27,20 +45,7 @@ app.MapGet("/api/health", () =>
 
 app.MapGet("/api/requests", () =>
 {
-    return new[] { new CustomerRequest(
-        Id: 1,
-        From: "john.doe@example.com",
-        Subject: "Test Request",
-        Body: "This is a test request.",
-        ReceivedAt: DateTime.UtcNow),
-
-        new CustomerRequest(
-        Id:2,
-        From: "jane.smith@example.com",
-        Subject: "Another Test Request",
-        Body: "This is another test request.",
-        ReceivedAt: DateTime.UtcNow                                 
-    )};
+    return requests;
 
 })
  .WithName("GetRequests");
