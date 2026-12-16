@@ -33,7 +33,7 @@ var requests = new[]
 
 app.MapGet("/api/health", () =>
 {
-    
+
     return new
     {
         status = "ok",
@@ -48,7 +48,18 @@ app.MapGet("/api/requests", () =>
     return requests;
 
 })
- .WithName("GetRequests");
+.WithName("GetRequests");
+
+app.MapGet("/api/requests/{id}", (int id) =>
+{
+    var request = requests.FirstOrDefault(r => r.Id == id);
+    if (request is null)
+    {
+        return Results.NotFound();
+    }
+    return Results.Ok(request);
+})
+.WithName("GetRequestById");
 
 app.Run();
 
