@@ -1,23 +1,17 @@
+using HarnessAssistant.Api.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
-
-/*var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};*/
 
 app.MapGet("/api/health", () =>
 {
@@ -27,18 +21,29 @@ app.MapGet("/api/health", () =>
         status = "ok",
         time = DateTime.UtcNow
     };
-    
-    /*var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();*/
 
 })
 .WithName("GetHealth");
+
+app.MapGet("/api/requests", () =>
+{
+    return new[] { new CustomerRequest(
+        Id: 1,
+        From: "john.doe@example.com",
+        Subject: "Test Request",
+        Body: "This is a test request.",
+        ReceivedAt: DateTime.UtcNow),
+
+        new CustomerRequest(
+        Id:2,
+        From: "jane.smith@example.com",
+        Subject: "Another Test Request",
+        Body: "This is another test request.",
+        ReceivedAt: DateTime.UtcNow                                 
+    )};
+
+})
+ .WithName("GetRequests");
 
 app.Run();
 
