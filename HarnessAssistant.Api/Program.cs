@@ -13,7 +13,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var requests = new[]
+var requests = new List<CustomerRequest>
 {
     new CustomerRequest(
         Id: 1,
