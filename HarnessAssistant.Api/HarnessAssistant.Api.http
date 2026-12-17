@@ -1,6 +1,13 @@
-@HarnessAssistant.Api_HostAddress = http://localhost:5074
-
-GET {{HarnessAssistant.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
+GET https://localhost:7023/api/health
 ###
+POST https://localhost:7023/api/requests
+Content-Type: application/json
+
+{
+  "id": 0,
+  "receivedAt": "2024-06-05T12:00:00Z",
+  "from": "john.doe@example.com",
+  "subject": "Test Request",
+  "body": "This is a test request."
+}
+
