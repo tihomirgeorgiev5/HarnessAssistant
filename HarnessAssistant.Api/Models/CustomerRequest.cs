@@ -5,7 +5,8 @@
         string From,
         string Subject,
         string Body,
-        DateTime ReceivedAt
+        DateTime ReceivedAt,
+        RequestStatus Status = RequestStatus.New
     );
     
    

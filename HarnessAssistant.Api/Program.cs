@@ -74,7 +74,7 @@ app.MapPost("/api/requests", (CustomerRequest newRequest) =>
     }
 
     var newId = requests.Max(r => r.Id) + 1;
-    var updatedRequest = newRequest with { Id = newId, ReceivedAt = DateTime.UtcNow };
+    var updatedRequest = newRequest with { Id = newId, ReceivedAt = DateTime.UtcNow, Status = RequestStatus.New };
     requests.Add(updatedRequest);
     return Results.Created($"/api/requests/{updatedRequest.Id}", updatedRequest);
 })
