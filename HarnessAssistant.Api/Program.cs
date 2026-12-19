@@ -63,6 +63,16 @@ app.MapGet("/api/requests/{id}", (int id) =>
 
 app.MapPost("/api/requests", (CustomerRequest newRequest) =>
 {
+    if (string.IsNullOrWhiteSpace(newRequest.From))
+    {
+        return Results.BadRequest("From is required");
+    }
+
+    if (string.IsNullOrWhiteSpace(newRequest.Subject))
+    {
+        return Results.BadRequest("Subject is required");
+    }
+
     var newId = requests.Max(r => r.Id) + 1;
     var updatedRequest = newRequest with { Id = newId, ReceivedAt = DateTime.UtcNow };
     requests.Add(updatedRequest);

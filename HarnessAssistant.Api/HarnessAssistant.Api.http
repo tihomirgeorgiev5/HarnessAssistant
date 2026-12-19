@@ -11,3 +11,25 @@ Content-Type: application/json
   "body": "This is a test request."
 }
 
+###
+POST https://localhost:7023/api/requests
+Content-Type: application/json
+
+{
+  "id": 0,
+  "receivedAt": "2024-06-05T12:00:00Z",
+  "from": "john.doe@example.com",
+  "subject": "",
+  "body": "This is a test request."
+}
+###
+POST https://localhost:7023/api/requests
+Content-Type: application/json
+
+{
+  "id": 0,
+  "receivedAt": "2024-06-05T12:00:00Z",
+  "from": "",
+  "subject": "Test Request",
+  "body": "This is a test request."
+}
