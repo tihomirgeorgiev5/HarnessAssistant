@@ -20,15 +20,17 @@ var requests = new List<CustomerRequest>
         From: "john.doe@example.com",
         Subject: "Test Request",
         Body: "This is a test request.",
-        ReceivedAt: DateTime.UtcNow),
+        ReceivedAt: DateTime.UtcNow,
+        Status: RequestStatus.New),
 
-        new CustomerRequest(
+
+        new CustomerRequest (
         Id:2,
         From: "jane.smith@example.com",
         Subject: "Another Test Request",
         Body: "This is another test request.",
-        ReceivedAt: DateTime.UtcNow
-    )
+        ReceivedAt: DateTime.UtcNow,
+        Status: RequestStatus.NeedsReview),
 };
 
 app.MapGet("/api/health", () =>
